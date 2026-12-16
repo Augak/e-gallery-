@@ -1,46 +1,61 @@
-# E-Gallery
+<p align="center">
+  <img src="assets/readme-banner.svg" alt="Decorative E-Gallery event-album banner" width="100%">
+</p>
 
-E-Gallery is a lightweight event-album organizer for one browser and one device. Create named albums for occasions, add photos, write captions, and export an album archive to share or store elsewhere.
+<h1 align="center">E-Gallery</h1>
 
-## What works
+<p align="center">A small, private-by-default place to sort event photos into albums on one browser and device.</p>
 
-- Create and switch between named event albums.
-- Add multiple local image files to the selected album.
-- Add and edit captions; remove photos or delete an album.
-- Search filenames and captions within the selected album.
-- Export an individual album as a portable JSON archive.
-- Import a previously exported archive.
-- Store albums and images in IndexedDB on the current browser.
+<p align="center">
+  <img alt="Vanilla JavaScript" src="https://img.shields.io/badge/JavaScript-browser-F7DF1E?logo=javascript&logoColor=222222">
+  <img alt="IndexedDB" src="https://img.shields.io/badge/Storage-IndexedDB-7257A8">
+  <img alt="Static app" src="https://img.shields.io/badge/Deploy-static-477A5B">
+</p>
+
+## Made for small collections
+
+Create a named album for an occasion, add local photos, and keep captions with them. E-Gallery is plain HTML, CSS, and JavaScript; it stores working data in the current browser's IndexedDB and needs no account or server.
+
+### What works today
+
+- Create, select, and delete named event albums, with an optional event date.
+- Add multiple image files from your device to the selected album.
+- Edit captions, search filenames and captions, and remove individual photos.
+- Export an album as a JSON archive and import an archive later.
+- Keep separate albums in the current browser's IndexedDB.
 
 ## Run locally
+
+From the repository folder, start any static file server. For example:
 
 ```sh
 python3 -m http.server 8000
 ```
 
-Open http://localhost:8000 in a modern browser.
+Then visit [http://localhost:8000](http://localhost:8000) in a modern browser. There is no package install, build step, environment file, or server-side function.
 
-## Vercel deployment
+## Storage and sharing: read this first
 
-This is a static browser application. Import the repository into Vercel, choose the **Other** framework preset, leave the build command empty, and use the repository root as the output directory. It needs no environment variables or server functions.
+- Albums and image data are stored in the current browser on the current device. They do not sync to another browser or device.
+- Export creates a file for you to transfer; it does not create a hosted link or upload photos automatically.
+- Anyone you give an exported archive to can access the photos inside it. Share it only with people you intend to.
+- Browser storage can be cleared or evicted. Export backups you want to keep; this app is not a permanent photo-backup service.
+- There is no login, analytics, tracking, or remote photo upload in this app.
 
-## Important sharing model
+## Manual smoke test
 
-Export creates a file that can be transferred manually. It does not upload photos, create a public link, synchronize devices or provide real-time collaboration. Anyone receiving an exported archive can access the photos inside it. Share archives only with intended recipients.
-
-## Storage and privacy
-
-All working data stays in the browser's IndexedDB storage. There is no login, analytics, tracking or remote upload. Browser storage may be cleared or evicted; keep exported backups. The app is not a substitute for a permanent photo backup.
-
-## Manual test checklist
-
-1. Create two differently named albums and switch between them.
-2. Add images to each album and confirm they remain separated.
+1. Create two albums with different names and switch between them.
+2. Add images to both and check that each album shows only its own photos.
 3. Edit a caption and search for it.
-4. Export one album, delete it, and import the archive.
-5. Confirm the restored album contains the expected images and captions.
-6. Delete one photo and one album; reload and verify the changes.
+4. Export an album, remove it, then import the archive and check its photos and captions.
+5. Delete one photo and one album; reload to check that the remaining changes persist.
+
+## Deployment
+
+This is a static browser app. To deploy on Vercel, import the repository, select the **Other** framework preset, leave the build command empty, and set the repository root as the output directory.
 
 ## Maintainer
 
 Kastine Augak
+
+No license file is included in the repository; no additional reuse license is implied here.
